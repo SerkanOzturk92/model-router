@@ -1,0 +1,371 @@
+# Multimedia tools and services. All are integration candidates: run
+# `model-router doctor` to verify local tools, and check API pricing, limits
+# and licences yourself before marking a cloud service available.
+# A limit left out means "not verified here", never "unlimited".
+
+# ---------------------------------------------------------- speech-to-text
+[[model]]
+id = "whisper-local"
+provider = "openai-whisper (open source) via faster-whisper"
+model = "large-v3 (configurable)"
+kind = "speech_to_text"
+domains = ["content"]
+input_formats = ["wav", "mp3", "m4a", "flac", "mp4", "mkv"]
+output_formats = ["json", "srt", "vtt"]
+audio_understanding = true
+local = true
+cost = "free"
+latency = "medium"
+license = "MIT"
+check = "py:faster_whisper"
+notes = "Runs on GPU if available. No built-in diarization; pair with pyannote."
+[model.capabilities]
+speech_to_text = 0.85
+word_timestamps = 0.8
+subtitle_generation = 0.6
+
+[[model]]
+id = "pyannote"
+provider = "pyannote.audio"
+model = "speaker-diarization pipeline (configurable)"
+kind = "speech_to_text"
+domains = ["content"]
+input_formats = ["wav"]
+output_formats = ["rttm", "json"]
+audio_understanding = true
+local = true
+cost = "free"
+latency = "medium"
+check = "py:pyannote.audio"
+notes = "Diarization only. Check the model licence and access terms of the pipeline you use."
+[model.capabilities]
+speaker_diarization = 0.8
+
+[[model]]
+id = "deepgram"
+provider = "deepgram"
+model = "CONFIGURE"
+kind = "speech_to_text"
+domains = ["content"]
+input_formats = ["wav", "mp3", "m4a", "flac", "mp4"]
+output_formats = ["json", "srt", "vtt"]
+audio_understanding = true
+api = true
+cost = "low"
+latency = "low"
+notes = "Cloud STT candidate. Verify language support (e.g. Turkish), pricing and limits."
+[model.capabilities]
+speech_to_text = 0.85
+word_timestamps = 0.85
+speaker_diarization = 0.8
+subtitle_generation = 0.6
+
+[[model]]
+id = "assemblyai"
+provider = "assemblyai"
+model = "CONFIGURE"
+kind = "speech_to_text"
+domains = ["content"]
+input_formats = ["wav", "mp3", "m4a", "flac", "mp4"]
+output_formats = ["json", "srt", "vtt"]
+audio_understanding = true
+api = true
+cost = "low"
+latency = "medium"
+notes = "Cloud STT candidate. Verify language support, pricing and limits."
+[model.capabilities]
+speech_to_text = 0.85
+word_timestamps = 0.85
+speaker_diarization = 0.8
+subtitle_generation = 0.6
+
+[[model]]
+id = "google-stt"
+provider = "google-cloud"
+model = "CONFIGURE"
+kind = "speech_to_text"
+domains = ["content"]
+input_formats = ["wav", "flac", "mp3"]
+output_formats = ["json"]
+audio_understanding = true
+api = true
+cost = "medium"
+latency = "medium"
+notes = "Cloud STT candidate. Long audio usually needs async requests; verify limits."
+[model.capabilities]
+speech_to_text = 0.8
+word_timestamps = 0.75
+speaker_diarization = 0.7
+
+# ------------------------------------------------- video editing/processing
+[[model]]
+id = "ffmpeg"
+provider = "FFmpeg"
+model = "ffmpeg + ffprobe"
+kind = "video_editing"
+domains = ["content"]
+input_formats = ["*"]
+output_formats = ["mp4", "mkv", "webm", "mov", "wav", "mp3", "aac", "png", "srt"]
+resolutions = ["any"]
+temporal_understanding = false
+editing = ["trim", "concat", "crop", "scale", "overlay", "subtitles", "fade", "loudnorm", "denoise"]
+local = true
+cost = "free"
+latency = "low"
+license = "LGPL-2.1+ / GPL depending on build"
+check = "cmd:ffmpeg"
+notes = "Deterministic workhorse: every render in this project goes through it."
+[model.capabilities]
+media_probe = 1.0
+audio_extraction = 1.0
+silence_detection = 0.9
+scene_detection = 0.6
+timeline_editing = 0.95
+video_rendering = 1.0
+vertical_reframing = 0.75
+subtitle_sync = 0.85
+noise_removal = 0.55
+loudness_normalization = 0.95
+audio_analysis = 0.6
+
+[[model]]
+id = "pyscenedetect"
+provider = "PySceneDetect"
+model = "ContentDetector / AdaptiveDetector"
+kind = "video_editing"
+domains = ["content"]
+input_formats = ["mp4", "mkv", "mov", "avi"]
+output_formats = ["csv", "json"]
+temporal_understanding = true
+local = true
+cost = "free"
+latency = "medium"
+license = "BSD-3-Clause"
+check = "py:scenedetect"
+[model.capabilities]
+scene_detection = 0.9
+
+[[model]]
+id = "opencv"
+provider = "OpenCV"
+model = "opencv-python"
+kind = "video_editing"
+domains = ["content"]
+input_formats = ["mp4", "mkv", "mov", "avi"]
+output_formats = ["json", "mp4"]
+local = true
+cost = "free"
+latency = "medium"
+license = "Apache-2.0"
+check = "py:cv2"
+notes = "Frame analysis, motion/face tracking to choose a 9:16 crop centre."
+[model.capabilities]
+scene_detection = 0.6
+vertical_reframing = 0.7
+image_understanding = 0.3
+
+[[model]]
+id = "moviepy"
+provider = "MoviePy"
+model = "moviepy"
+kind = "video_editing"
+domains = ["content"]
+input_formats = ["mp4", "mkv", "mov"]
+output_formats = ["mp4", "webm", "gif"]
+editing = ["trim", "concat", "text", "composite"]
+local = true
+cost = "free"
+latency = "high"
+license = "MIT"
+check = "py:moviepy"
+notes = "Convenient compositing in Python; slower than direct ffmpeg filter graphs."
+[model.capabilities]
+audio_extraction = 0.8
+timeline_editing = 0.8
+video_rendering = 0.7
+vertical_reframing = 0.6
+
+[[model]]
+id = "remotion"
+provider = "Remotion"
+model = "remotion (React video)"
+kind = "video_editing"
+domains = ["content"]
+input_formats = ["mp4", "png", "json"]
+output_formats = ["mp4", "webm"]
+editing = ["programmatic composition", "animated captions", "templates"]
+local = true
+cost = "low"
+latency = "high"
+license = "Remotion licence: free for some users, company licence for others; check terms"
+check = "cmd:npx"
+notes = "Good for templated Shorts with animated captions. Check its licence terms."
+[model.capabilities]
+timeline_editing = 0.8
+video_rendering = 0.8
+vertical_reframing = 0.7
+subtitle_sync = 0.8
+
+[[model]]
+id = "shotstack"
+provider = "Shotstack"
+model = "Edit API"
+kind = "automation"
+domains = ["content"]
+input_formats = ["json", "mp4"]
+output_formats = ["mp4"]
+api = true
+cost = "medium"
+latency = "high"
+notes = "Cloud render API candidate: uploads media to a third party. Verify pricing/limits."
+[model.capabilities]
+timeline_editing = 0.75
+video_rendering = 0.75
+vertical_reframing = 0.6
+
+[[model]]
+id = "creatomate"
+provider = "Creatomate"
+model = "Render API"
+kind = "automation"
+domains = ["content"]
+input_formats = ["json", "mp4"]
+output_formats = ["mp4"]
+api = true
+cost = "medium"
+latency = "high"
+notes = "Cloud template render API candidate. Verify pricing/limits."
+[model.capabilities]
+timeline_editing = 0.7
+video_rendering = 0.75
+vertical_reframing = 0.65
+subtitle_sync = 0.65
+
+# ------------------------------------------------------ built-in modules
+[[model]]
+id = "builtin-media"
+provider = "model-router"
+model = "model_router.media (EDL, silence, subtitles, highlights, quality)"
+kind = "automation"
+domains = ["content"]
+input_formats = ["json", "srt"]
+output_formats = ["json", "srt", "ffmpeg-args"]
+local = true
+cost = "free"
+latency = "low"
+license = "MIT"
+status = "available"
+notes = "Deterministic helpers shipped with this package; renders still go through ffmpeg."
+[model.capabilities]
+silence_detection = 0.7
+subtitle_generation = 0.8
+subtitle_sync = 0.6
+highlight_detection = 0.45
+quality_analysis = 0.6
+structured_output = 0.6
+
+# -------------------------------------------------------- audio processing
+[[model]]
+id = "demucs"
+provider = "Demucs"
+model = "htdemucs (configurable)"
+kind = "audio_processing"
+domains = ["content"]
+input_formats = ["wav", "mp3", "flac"]
+output_formats = ["wav"]
+audio_understanding = true
+local = true
+cost = "free"
+latency = "high"
+license = "MIT"
+check = "py:demucs"
+notes = "Separates vocals from music/game audio; GPU strongly recommended for long files."
+[model.capabilities]
+source_separation = 0.9
+noise_removal = 0.5
+
+[[model]]
+id = "audacity"
+provider = "Audacity"
+model = "Audacity (mod-script-pipe)"
+kind = "audio_processing"
+domains = ["content"]
+input_formats = ["wav", "mp3", "flac"]
+output_formats = ["wav", "mp3", "flac"]
+local = true
+cost = "free"
+latency = "high"
+license = "GPL"
+notes = "Mostly manual; scripting needs the mod-script-pipe module and a running Audacity."
+[model.capabilities]
+noise_removal = 0.6
+loudness_normalization = 0.5
+
+[[model]]
+id = "tts-provider"
+provider = "CONFIGURE"
+model = "CONFIGURE"
+kind = "audio_processing"
+domains = ["content"]
+input_formats = ["text"]
+output_formats = ["wav", "mp3"]
+api = true
+cost = "unknown"
+latency = "medium"
+notes = """Voice synthesis slot. Configure a provider whose terms allow your use; never
+clone a real person's voice without their consent."""
+[model.capabilities]
+voice_synthesis = 0.7
+
+# -------------------------------------------------------- image generation
+[[model]]
+id = "openai-image"
+provider = "openai"
+model = "CONFIGURE: current image model"
+kind = "image_generation"
+domains = ["content"]
+input_formats = ["text", "png", "jpg"]
+output_formats = ["png", "jpg", "webp"]
+image_understanding = true
+api = true
+cost = "medium"
+latency = "medium"
+notes = "Image generation/editing candidate. Verify current model id, sizes and pricing."
+[model.capabilities]
+image_generation = 0.85
+image_editing = 0.75
+background_removal = 0.5
+
+[[model]]
+id = "google-image"
+provider = "google"
+model = "CONFIGURE: current image model"
+kind = "image_generation"
+domains = ["content"]
+input_formats = ["text", "png", "jpg"]
+output_formats = ["png", "jpg"]
+image_understanding = true
+api = true
+cost = "medium"
+latency = "medium"
+notes = "Image generation/editing candidate. Verify current model id, sizes and pricing."
+[model.capabilities]
+image_generation = 0.85
+image_editing = 0.75
+background_removal = 0.5
+
+[[model]]
+id = "rembg"
+provider = "rembg"
+model = "rembg (u2net and others)"
+kind = "image_generation"
+domains = ["content"]
+input_formats = ["png", "jpg"]
+output_formats = ["png"]
+local = true
+cost = "free"
+latency = "low"
+license = "MIT"
+check = "py:rembg"
+[model.capabilities]
+background_removal = 0.85

@@ -1,0 +1,219 @@
+# Reasoning models. Every entry ships as status = "candidate": confirm the
+# model id, pricing and limits for your account, then mark it available in your
+# own override file (see examples/registry.local.toml).
+# Capability strengths (0..1) are routing weights, not benchmark results; tune
+# them to your experience.
+
+[[model]]
+id = "claude-opus"
+provider = "anthropic"
+model = "claude-opus-5-5"
+kind = "reasoning_llm"
+domains = ["software", "content"]
+input_formats = ["text", "image", "pdf"]
+output_formats = ["text", "json"]
+image_understanding = true
+api = true
+cost = "high"
+latency = "medium"
+notes = "No native video or audio input: pair with frame sampling and a transcript."
+[model.capabilities]
+reasoning = 1.0
+long_context = 0.95
+structured_output = 0.95
+research = 0.85
+image_understanding = 0.85
+tool_use = 0.95
+code_generation = 0.95
+code_reasoning = 1.0
+debugging = 0.95
+refactoring = 0.95
+architecture_design = 1.0
+test_generation = 0.9
+security_analysis = 0.95
+ui_design = 0.85
+devops = 0.85
+game_engine_knowledge = 0.85
+temporal_reasoning = 0.7
+highlight_detection = 0.8
+edit_planning = 0.85
+storytelling = 0.95
+creative_writing = 0.95
+hook_writing = 0.9
+audience_awareness = 0.9
+thumbnail_concepting = 0.85
+composition_analysis = 0.75
+seo = 0.85
+keyword_research = 0.4
+marketing = 0.85
+music_selection = 0.5
+quality_analysis = 0.85
+
+[[model]]
+id = "claude-sonnet"
+provider = "anthropic"
+model = "claude-sonnet-5-5"
+kind = "reasoning_llm"
+domains = ["software", "content"]
+input_formats = ["text", "image", "pdf"]
+output_formats = ["text", "json"]
+image_understanding = true
+api = true
+cost = "medium"
+latency = "medium"
+notes = "No native video or audio input."
+[model.capabilities]
+reasoning = 0.9
+long_context = 0.9
+structured_output = 0.95
+research = 0.8
+image_understanding = 0.8
+tool_use = 0.95
+code_generation = 0.92
+code_reasoning = 0.9
+debugging = 0.88
+refactoring = 0.9
+architecture_design = 0.85
+test_generation = 0.9
+security_analysis = 0.85
+ui_design = 0.85
+devops = 0.85
+game_engine_knowledge = 0.8
+temporal_reasoning = 0.65
+highlight_detection = 0.75
+edit_planning = 0.8
+storytelling = 0.85
+creative_writing = 0.88
+hook_writing = 0.85
+audience_awareness = 0.85
+thumbnail_concepting = 0.8
+composition_analysis = 0.7
+seo = 0.85
+keyword_research = 0.4
+marketing = 0.8
+music_selection = 0.5
+quality_analysis = 0.8
+
+[[model]]
+id = "claude-haiku"
+provider = "anthropic"
+model = "claude-haiku-5-5"
+kind = "reasoning_llm"
+domains = ["software", "content"]
+input_formats = ["text", "image"]
+output_formats = ["text", "json"]
+image_understanding = true
+api = true
+cost = "low"
+latency = "low"
+notes = "Fast and cheap: classification, tagging, metadata drafts, simple code."
+[model.capabilities]
+reasoning = 0.7
+long_context = 0.75
+structured_output = 0.9
+research = 0.6
+image_understanding = 0.65
+tool_use = 0.85
+code_generation = 0.75
+code_reasoning = 0.7
+debugging = 0.65
+refactoring = 0.7
+architecture_design = 0.55
+test_generation = 0.75
+security_analysis = 0.6
+ui_design = 0.7
+devops = 0.7
+game_engine_knowledge = 0.6
+temporal_reasoning = 0.5
+highlight_detection = 0.6
+edit_planning = 0.6
+storytelling = 0.65
+creative_writing = 0.7
+hook_writing = 0.7
+audience_awareness = 0.7
+thumbnail_concepting = 0.6
+composition_analysis = 0.55
+seo = 0.75
+keyword_research = 0.3
+marketing = 0.65
+music_selection = 0.4
+quality_analysis = 0.65
+
+[[model]]
+id = "gemini-video"
+provider = "google"
+model = "CONFIGURE: a Gemini model with verified video input"
+kind = "video_understanding"
+domains = ["content"]
+input_formats = ["video", "audio", "image", "text"]
+output_formats = ["text", "json"]
+temporal_understanding = true
+audio_understanding = true
+video_understanding = true
+image_understanding = true
+api = true
+cost = "medium"
+latency = "high"
+notes = """Integration candidate. Set the exact model id and check current limits on
+video length, file size, frame sampling rate and pricing before relying on it."""
+[model.capabilities]
+video_understanding = 0.85
+temporal_reasoning = 0.8
+game_event_recognition = 0.7
+audio_analysis = 0.6
+highlight_detection = 0.75
+image_understanding = 0.85
+reasoning = 0.8
+long_context = 0.9
+structured_output = 0.85
+storytelling = 0.75
+creative_writing = 0.75
+speech_to_text = 0.6
+
+[[model]]
+id = "frames-plus-vision-llm"
+provider = "composite"
+model = "ffmpeg frame sampling + any image-capable LLM"
+kind = "video_understanding"
+domains = ["content"]
+input_formats = ["video"]
+output_formats = ["text", "json"]
+temporal_understanding = true
+video_understanding = true
+image_understanding = true
+api = true
+local = false
+cost = "medium"
+latency = "high"
+notes = """Samples frames (e.g. 1 per scene or every N seconds) with ffmpeg and sends
+them, with timestamps, to a vision LLM. Misses audio and fast motion between
+samples; pair with a transcript."""
+[model.capabilities]
+video_understanding = 0.6
+temporal_reasoning = 0.55
+game_event_recognition = 0.55
+highlight_detection = 0.55
+image_understanding = 0.8
+
+[[model]]
+id = "local-llm"
+provider = "local"
+model = "CONFIGURE: e.g. an Ollama / llama.cpp model"
+kind = "reasoning_llm"
+domains = ["software", "content"]
+input_formats = ["text"]
+output_formats = ["text", "json"]
+local = true
+api = true
+cost = "free"
+latency = "medium"
+notes = "Optional local model for cost-optimised drafts (tags, simple summaries)."
+[model.capabilities]
+reasoning = 0.45
+structured_output = 0.6
+creative_writing = 0.5
+seo = 0.5
+code_generation = 0.5
+code_reasoning = 0.45
+highlight_detection = 0.4
+hook_writing = 0.45

@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+.pytest_cache/
+# local registry overrides and media never go in the repo
+registry.local.toml
+*.mp4
+*.mkv
+*.wav
+*.mov

@@ -1,0 +1,13 @@
+{
+  "signals": {
+    "first_speech_or_event_s": 0.6,
+    "width": 1080, "height": 1920,
+    "subtitle_max_cps": 15.2, "subtitle_max_line_chars": 34,
+    "integrated_lufs": -14.3, "true_peak_db": -1.4,
+    "silence_ratio": 0.03,
+    "starts_mid_sentence": false, "ends_mid_sentence": false
+  },
+  "reviews": {
+    "moment_quality": [8, "boss falls on the last hit, clear payoff"]
+  }
+}

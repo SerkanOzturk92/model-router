@@ -1,0 +1,20 @@
+# Copy to registry.local.toml (git-ignored) and pass with --registry.
+# Mark entries available only after checking them yourself.
+
+[[override]]
+id = "ffmpeg"
+status = "available"
+
+[[override]]
+id = "whisper-local"
+status = "available"
+
+# [[override]]
+# id = "deepgram"
+# status = "available"
+# max_input_duration_s = 7200      # the limit you verified for your plan
+
+# [[override]]
+# id = "gemini-video"
+# model = "the exact model id you verified"
+# status = "available"
